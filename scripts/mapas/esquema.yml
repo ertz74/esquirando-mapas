@@ -1,0 +1,335 @@
+# Esquema propio de teselas de Esquirando (planetiler 0.10.2). No sigue OpenMapTiles.
+schema_name: Esquirando
+schema_description: Mapa de montaña
+attribution: "© OpenStreetMap contributors (ODbL) · Copernicus"
+args:
+  zona: {default: falta}
+sources:
+  osm:
+    type: osm
+    local_path: '${ args.zona + "/zona.osm.pbf" }'
+  curvas:
+    type: geojson
+    local_path: '${ args.zona + "/curvas.geojson" }'
+layers:
+  - id: curva
+    features:
+      - source: curvas
+        geometry: line
+        min_zoom: 9
+        include_when: {m: 2}
+        attributes:
+          - {key: ele, tag_value: 'ele', type: integer}
+          - {key: m, tag_value: 'm', type: integer}
+        min_size: 1.0
+      - source: curvas
+        geometry: line
+        min_zoom: 11
+        include_when: {m: 1}
+        attributes:
+          - {key: ele, tag_value: 'ele', type: integer}
+          - {key: m, tag_value: 'm', type: integer}
+        min_size: 1.0
+      - source: curvas
+        geometry: line
+        min_zoom: 13
+        include_when: {m: 0}
+        attributes:
+          - {key: ele, tag_value: 'ele', type: integer}
+          - {key: m, tag_value: 'm', type: integer}
+        min_size: 1.0
+  - id: suelo
+    features:
+      - source: osm
+        geometry: polygon
+        min_zoom: 9
+        include_when: {natural: wood, landuse: forest}
+        attributes:
+          - {key: clase, value: bosque}
+          - {key: name, tag_value: 'name'}
+      - source: osm
+        geometry: polygon
+        min_zoom: 9
+        include_when: {natural: [scrub, heath]}
+        attributes:
+          - {key: clase, value: matorral}
+          - {key: name, tag_value: 'name'}
+      - source: osm
+        geometry: polygon
+        min_zoom: 9
+        include_when: {natural: grassland, landuse: [meadow, grass, farmland]}
+        attributes:
+          - {key: clase, value: prado}
+          - {key: name, tag_value: 'name'}
+      - source: osm
+        geometry: polygon
+        min_zoom: 9
+        include_when: {natural: bare_rock}
+        attributes:
+          - {key: clase, value: roca}
+          - {key: name, tag_value: 'name'}
+      - source: osm
+        geometry: polygon
+        min_zoom: 9
+        include_when: {natural: [scree, shingle]}
+        attributes:
+          - {key: clase, value: canchal}
+          - {key: name, tag_value: 'name'}
+      - source: osm
+        geometry: polygon
+        min_zoom: 7
+        include_when: {natural: glacier}
+        attributes:
+          - {key: clase, value: glaciar}
+          - {key: name, tag_value: 'name'}
+      - source: osm
+        geometry: polygon
+        min_zoom: 9
+        include_when: {landuse: [residential, industrial, commercial]}
+        attributes:
+          - {key: clase, value: urbano}
+          - {key: name, tag_value: 'name'}
+  - id: agua
+    features:
+      - source: curvas
+        geometry: polygon
+        min_zoom: 6
+        include_when: {mar: 1}
+      - source: osm
+        geometry: polygon
+        min_zoom: 9
+        include_when: {natural: water, waterway: riverbank, landuse: reservoir}
+        attributes:
+          - {key: name, tag_value: 'name'}
+  - id: rio
+    features:
+      - source: osm
+        geometry: line
+        min_zoom: 9
+        include_when: {waterway: river}
+        attributes:
+          - {key: clase, value: rio}
+          - {key: name, tag_value: 'name'}
+      - source: osm
+        geometry: line
+        min_zoom: 12
+        include_when: {waterway: [stream, torrent]}
+        attributes:
+          - {key: clase, value: arroyo}
+          - {key: name, tag_value: 'name'}
+  - id: via
+    features:
+      - source: osm
+        geometry: line
+        min_zoom: 7
+        include_when: {highway: [motorway, motorway_link, trunk, trunk_link, primary, primary_link]}
+        attributes:
+          - {key: clase, value: principal}
+          - {key: name, tag_value: 'name'}
+          - {key: ref, tag_value: 'ref'}
+          - {key: ruta, tag_value: 'esq:ruta'}
+          - {key: sac, tag_value: 'sac_scale'}
+          - {key: vis, tag_value: 'trail_visibility'}
+          - {key: tunel, tag_value: 'tunnel'}
+      - source: osm
+        geometry: line
+        min_zoom: 9
+        include_when: {highway: [secondary, secondary_link]}
+        attributes:
+          - {key: clase, value: secundaria}
+          - {key: name, tag_value: 'name'}
+          - {key: ref, tag_value: 'ref'}
+          - {key: ruta, tag_value: 'esq:ruta'}
+          - {key: sac, tag_value: 'sac_scale'}
+          - {key: vis, tag_value: 'trail_visibility'}
+          - {key: tunel, tag_value: 'tunnel'}
+      - source: osm
+        geometry: line
+        min_zoom: 10
+        include_when: {highway: [tertiary, tertiary_link]}
+        attributes:
+          - {key: clase, value: terciaria}
+          - {key: name, tag_value: 'name'}
+          - {key: ref, tag_value: 'ref'}
+          - {key: ruta, tag_value: 'esq:ruta'}
+          - {key: sac, tag_value: 'sac_scale'}
+          - {key: vis, tag_value: 'trail_visibility'}
+          - {key: tunel, tag_value: 'tunnel'}
+      - source: osm
+        geometry: line
+        min_zoom: 11
+        include_when: {highway: [unclassified, residential, living_street, pedestrian, road]}
+        attributes:
+          - {key: clase, value: calle}
+          - {key: name, tag_value: 'name'}
+          - {key: ref, tag_value: 'ref'}
+          - {key: ruta, tag_value: 'esq:ruta'}
+          - {key: sac, tag_value: 'sac_scale'}
+          - {key: vis, tag_value: 'trail_visibility'}
+          - {key: tunel, tag_value: 'tunnel'}
+      - source: osm
+        geometry: line
+        min_zoom: 13
+        include_when: {highway: service}
+        attributes:
+          - {key: clase, value: servicio}
+          - {key: name, tag_value: 'name'}
+          - {key: ref, tag_value: 'ref'}
+          - {key: ruta, tag_value: 'esq:ruta'}
+          - {key: sac, tag_value: 'sac_scale'}
+          - {key: vis, tag_value: 'trail_visibility'}
+          - {key: tunel, tag_value: 'tunnel'}
+      - source: osm
+        geometry: line
+        min_zoom: 11
+        include_when: {highway: track}
+        attributes:
+          - {key: clase, value: pista}
+          - {key: name, tag_value: 'name'}
+          - {key: ref, tag_value: 'ref'}
+          - {key: ruta, tag_value: 'esq:ruta'}
+          - {key: sac, tag_value: 'sac_scale'}
+          - {key: vis, tag_value: 'trail_visibility'}
+          - {key: tunel, tag_value: 'tunnel'}
+      - source: osm
+        geometry: line
+        min_zoom: 11
+        include_when: {highway: [path, footway, bridleway, steps, cycleway]}
+        exclude_when: {footway: [sidewalk, crossing]}
+        attributes:
+          - {key: clase, value: senda}
+          - {key: name, tag_value: 'name'}
+          - {key: ref, tag_value: 'ref'}
+          - {key: ruta, tag_value: 'esq:ruta'}
+          - {key: sac, tag_value: 'sac_scale'}
+          - {key: vis, tag_value: 'trail_visibility'}
+          - {key: tunel, tag_value: 'tunnel'}
+  - id: frontera
+    features:
+      - source: osm
+        geometry: line
+        min_zoom: 6
+        include_when: {esq:frontera: 'yes'}
+  - id: cumbre
+    features:
+      - source: osm
+        geometry: point
+        min_zoom: 9
+        include_when: {esq:rango: '1'}
+        attributes:
+          - {key: name, tag_value: 'name'}
+          - {key: ele, tag_value: 'esq:alt', type: integer}
+          - {key: rango, value: 1}
+          - {key: wd, tag_value: 'wikidata'}
+      - source: osm
+        geometry: point
+        min_zoom: 9
+        include_when: {esq:rango: '2'}
+        attributes:
+          - {key: name, tag_value: 'name'}
+          - {key: ele, tag_value: 'esq:alt', type: integer}
+          - {key: rango, value: 2}
+          - {key: wd, tag_value: 'wikidata'}
+      - source: osm
+        geometry: point
+        min_zoom: 12
+        include_when: {esq:rango: '3'}
+        exclude_when: {wikidata: __any__}
+        attributes:
+          - {key: name, tag_value: 'name'}
+          - {key: ele, tag_value: 'esq:alt', type: integer}
+          - {key: rango, value: 3}
+          - {key: wd, tag_value: 'wikidata'}
+      - source: osm
+        geometry: point
+        min_zoom: 10
+        include_when:
+          __all__:
+            esq:rango: '3'
+            wikidata: __any__
+        attributes:
+          - {key: name, tag_value: 'name'}
+          - {key: ele, tag_value: 'esq:alt', type: integer}
+          - {key: rango, value: 3}
+          - {key: wd, tag_value: 'wikidata'}
+  - id: collado
+    features:
+      - source: osm
+        geometry: point
+        min_zoom: 12
+        include_when: {natural: saddle, mountain_pass: 'yes'}
+        attributes:
+          - {key: name, tag_value: 'name'}
+          - {key: ele, tag_value: 'ele', type: integer}
+  - id: refugio
+    features:
+      - source: osm
+        geometry: point
+        min_zoom: 9
+        include_when: {tourism: alpine_hut}
+        attributes:
+          - {key: name, tag_value: 'name'}
+          - {key: ele, tag_value: 'ele', type: integer}
+          - {key: clase, value: refugio}
+          - {key: g, value: 1}
+      - source: osm
+        geometry: point
+        min_zoom: 9
+        include_when: {tourism: wilderness_hut}
+        attributes:
+          - {key: name, tag_value: 'name'}
+          - {key: ele, tag_value: 'ele', type: integer}
+          - {key: clase, value: refugio}
+          - {key: g, value: 0}
+      - source: osm
+        geometry: point
+        min_zoom: 11
+        include_when: {shelter_type: [basic_hut, rock_shelter]}
+        attributes:
+          - {key: name, tag_value: 'name'}
+          - {key: ele, tag_value: 'ele', type: integer}
+          - {key: clase, value: cabana}
+          - {key: g, value: 0}
+  - id: refugio_edificio
+    features:
+      - source: osm
+        geometry: polygon_centroid
+        min_zoom: 9
+        include_when: {tourism: alpine_hut}
+        attributes:
+          - {key: name, tag_value: 'name'}
+          - {key: ele, tag_value: 'ele', type: integer}
+          - {key: clase, value: refugio}
+          - {key: g, value: 1}
+      - source: osm
+        geometry: polygon_centroid
+        min_zoom: 9
+        include_when: {tourism: wilderness_hut}
+        attributes:
+          - {key: name, tag_value: 'name'}
+          - {key: ele, tag_value: 'ele', type: integer}
+          - {key: clase, value: refugio}
+          - {key: g, value: 0}
+  - id: pueblo
+    features:
+      - source: osm
+        geometry: point
+        min_zoom: 7
+        include_when: {place: [city, town]}
+        attributes:
+          - {key: name, tag_value: 'name'}
+          - {key: clase, value: ciudad}
+      - source: osm
+        geometry: point
+        min_zoom: 9
+        include_when: {place: village}
+        attributes:
+          - {key: name, tag_value: 'name'}
+          - {key: clase, value: pueblo}
+      - source: osm
+        geometry: point
+        min_zoom: 12
+        include_when: {place: [hamlet, isolated_dwelling]}
+        attributes:
+          - {key: name, tag_value: 'name'}
+          - {key: clase, value: aldea}

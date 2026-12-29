@@ -1,0 +1,1981 @@
+{
+ "version": 8,
+ "glyphs": "g://{fontstack}/{range}",
+ "sources": {
+  "v": {
+   "type": "vector",
+   "tiles": [
+    "v://{z}/{x}/{y}"
+   ],
+   "minzoom": 6,
+   "maxzoom": 14
+  },
+  "somb": {
+   "type": "image",
+   "url": "somb://sombra",
+   "coordinates": [
+    [
+     0,
+     1
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     0
+    ],
+    [
+     0,
+     0
+    ]
+   ]
+  },
+  "papel": {
+   "type": "geojson",
+   "data": {
+    "type": "FeatureCollection",
+    "features": []
+   }
+  }
+ },
+ "layers": [
+  {
+   "id": "papel",
+   "type": "fill",
+   "source": "papel",
+   "paint": {
+    "fill-color": "#f5f2ea",
+    "fill-antialias": false
+   }
+  },
+  {
+   "id": "urbano",
+   "type": "fill",
+   "source": "v",
+   "source-layer": "suelo",
+   "filter": [
+    "==",
+    [
+     "get",
+     "clase"
+    ],
+    "urbano"
+   ],
+   "paint": {
+    "fill-color": "#e3d9d2",
+    "fill-opacity": 1
+   }
+  },
+  {
+   "id": "prado",
+   "type": "fill",
+   "source": "v",
+   "source-layer": "suelo",
+   "filter": [
+    "==",
+    [
+     "get",
+     "clase"
+    ],
+    "prado"
+   ],
+   "paint": {
+    "fill-color": "#e6edcb",
+    "fill-opacity": 1
+   }
+  },
+  {
+   "id": "matorral",
+   "type": "fill",
+   "source": "v",
+   "source-layer": "suelo",
+   "filter": [
+    "==",
+    [
+     "get",
+     "clase"
+    ],
+    "matorral"
+   ],
+   "paint": {
+    "fill-color": "#dbe4bd",
+    "fill-opacity": 1
+   }
+  },
+  {
+   "id": "bosque",
+   "type": "fill",
+   "source": "v",
+   "source-layer": "suelo",
+   "filter": [
+    "==",
+    [
+     "get",
+     "clase"
+    ],
+    "bosque"
+   ],
+   "paint": {
+    "fill-color": "#c6dcae",
+    "fill-opacity": 1
+   }
+  },
+  {
+   "id": "roca",
+   "type": "fill",
+   "source": "v",
+   "source-layer": "suelo",
+   "filter": [
+    "==",
+    [
+     "get",
+     "clase"
+    ],
+    "roca"
+   ],
+   "paint": {
+    "fill-color": "#dcd6cc",
+    "fill-opacity": 1
+   }
+  },
+  {
+   "id": "canchal",
+   "type": "fill",
+   "source": "v",
+   "source-layer": "suelo",
+   "filter": [
+    "==",
+    [
+     "get",
+     "clase"
+    ],
+    "canchal"
+   ],
+   "paint": {
+    "fill-color": "#e6e0d4",
+    "fill-opacity": 1
+   }
+  },
+  {
+   "id": "glaciar",
+   "type": "fill",
+   "source": "v",
+   "source-layer": "suelo",
+   "filter": [
+    "==",
+    [
+     "get",
+     "clase"
+    ],
+    "glaciar"
+   ],
+   "paint": {
+    "fill-color": "#e4f4fc",
+    "fill-opacity": 1
+   }
+  },
+  {
+   "id": "canchal_puntos",
+   "type": "fill",
+   "source": "v",
+   "source-layer": "suelo",
+   "filter": [
+    "==",
+    [
+     "get",
+     "clase"
+    ],
+    "canchal"
+   ],
+   "paint": {
+    "fill-pattern": "puntos",
+    "fill-opacity": 0.55
+   },
+   "minzoom": 11
+  },
+  {
+   "id": "roca_puntos",
+   "type": "fill",
+   "source": "v",
+   "source-layer": "suelo",
+   "filter": [
+    "==",
+    [
+     "get",
+     "clase"
+    ],
+    "roca"
+   ],
+   "paint": {
+    "fill-pattern": "rayas",
+    "fill-opacity": 0.55
+   },
+   "minzoom": 11
+  },
+  {
+   "id": "sombra",
+   "type": "raster",
+   "source": "somb",
+   "paint": {
+    "raster-opacity": 0.85,
+    "raster-resampling": "linear",
+    "raster-fade-duration": 0
+   }
+  },
+  {
+   "id": "glaciar_borde",
+   "type": "line",
+   "source": "v",
+   "source-layer": "suelo",
+   "filter": [
+    "==",
+    [
+     "get",
+     "clase"
+    ],
+    "glaciar"
+   ],
+   "paint": {
+    "line-color": "#5ea9d6",
+    "line-width": 1,
+    "line-dasharray": [
+     3,
+     2
+    ]
+   },
+   "minzoom": 10
+  },
+  {
+   "id": "curva",
+   "type": "line",
+   "source": "v",
+   "source-layer": "curva",
+   "filter": [
+    "==",
+    [
+     "get",
+     "m"
+    ],
+    0
+   ],
+   "paint": {
+    "line-color": "#a5713f",
+    "line-width": 0.6,
+    "line-opacity": [
+     "interpolate",
+     [
+      "linear"
+     ],
+     [
+      "zoom"
+     ],
+     12,
+     0.4,
+     14,
+     0.6
+    ]
+   },
+   "minzoom": 12
+  },
+  {
+   "id": "curva_maestra",
+   "type": "line",
+   "source": "v",
+   "source-layer": "curva",
+   "filter": [
+    "==",
+    [
+     "get",
+     "m"
+    ],
+    1
+   ],
+   "paint": {
+    "line-color": "#a5713f",
+    "line-width": [
+     "interpolate",
+     [
+      "linear"
+     ],
+     [
+      "zoom"
+     ],
+     10,
+     0.5,
+     14,
+     1.3
+    ],
+    "line-opacity": [
+     "interpolate",
+     [
+      "linear"
+     ],
+     [
+      "zoom"
+     ],
+     10,
+     0.4,
+     13,
+     0.8
+    ]
+   },
+   "minzoom": 10
+  },
+  {
+   "id": "curva_500",
+   "type": "line",
+   "source": "v",
+   "source-layer": "curva",
+   "filter": [
+    "==",
+    [
+     "get",
+     "m"
+    ],
+    2
+   ],
+   "paint": {
+    "line-color": "#a5713f",
+    "line-width": [
+     "interpolate",
+     [
+      "linear"
+     ],
+     [
+      "zoom"
+     ],
+     8,
+     0.4,
+     10,
+     0.7,
+     14,
+     1.4
+    ],
+    "line-opacity": [
+     "interpolate",
+     [
+      "linear"
+     ],
+     [
+      "zoom"
+     ],
+     8,
+     0.35,
+     13,
+     0.85
+    ]
+   },
+   "minzoom": 8
+  },
+  {
+   "id": "agua",
+   "type": "fill",
+   "source": "v",
+   "source-layer": "agua",
+   "paint": {
+    "fill-color": "#9fcdee",
+    "fill-outline-color": "#3f86bd"
+   }
+  },
+  {
+   "id": "arroyo",
+   "type": "line",
+   "source": "v",
+   "source-layer": "rio",
+   "filter": [
+    "==",
+    [
+     "get",
+     "clase"
+    ],
+    "arroyo"
+   ],
+   "paint": {
+    "line-color": "#4b92c8",
+    "line-width": [
+     "interpolate",
+     [
+      "linear"
+     ],
+     [
+      "zoom"
+     ],
+     11,
+     0.6,
+     14,
+     1.3
+    ]
+   },
+   "minzoom": 11
+  },
+  {
+   "id": "rio",
+   "type": "line",
+   "source": "v",
+   "source-layer": "rio",
+   "filter": [
+    "==",
+    [
+     "get",
+     "clase"
+    ],
+    "rio"
+   ],
+   "paint": {
+    "line-color": "#4b92c8",
+    "line-width": [
+     "interpolate",
+     [
+      "linear"
+     ],
+     [
+      "zoom"
+     ],
+     8,
+     0.8,
+     14,
+     3
+    ]
+   },
+   "layout": {
+    "line-cap": "round",
+    "line-join": "round"
+   }
+  },
+  {
+   "id": "carretera_borde",
+   "type": "line",
+   "source": "v",
+   "source-layer": "via",
+   "filter": [
+    "match",
+    [
+     "get",
+     "clase"
+    ],
+    [
+     "principal"
+    ],
+    true,
+    [
+     "secundaria",
+     "terciaria"
+    ],
+    true,
+    [
+     "calle",
+     "servicio"
+    ],
+    true,
+    false
+   ],
+   "paint": {
+    "line-color": "#6b5a48",
+    "line-width": [
+     "interpolate",
+     [
+      "linear"
+     ],
+     [
+      "zoom"
+     ],
+     8,
+     [
+      "+",
+      [
+       "*",
+       [
+        "match",
+        [
+         "get",
+         "clase"
+        ],
+        "principal",
+        2.6,
+        "secundaria",
+        2.1,
+        "terciaria",
+        1.8,
+        "calle",
+        1.4,
+        0.9
+       ],
+       0.6
+      ],
+      1.1199999999999999
+     ],
+     12,
+     [
+      "+",
+      [
+       "*",
+       [
+        "match",
+        [
+         "get",
+         "clase"
+        ],
+        "principal",
+        2.6,
+        "secundaria",
+        2.1,
+        "terciaria",
+        1.8,
+        "calle",
+        1.4,
+        0.9
+       ],
+       1.1
+      ],
+      1.6
+     ],
+     14,
+     [
+      "+",
+      [
+       "*",
+       [
+        "match",
+        [
+         "get",
+         "clase"
+        ],
+        "principal",
+        2.6,
+        "secundaria",
+        2.1,
+        "terciaria",
+        1.8,
+        "calle",
+        1.4,
+        0.9
+       ],
+       2.2
+      ],
+      1.6
+     ]
+    ],
+    "line-opacity": [
+     "case",
+     [
+      "has",
+      "tunel"
+     ],
+     0.35,
+     1
+    ]
+   },
+   "layout": {
+    "line-cap": "round",
+    "line-join": "round"
+   }
+  },
+  {
+   "id": "carretera",
+   "type": "line",
+   "source": "v",
+   "source-layer": "via",
+   "filter": [
+    "match",
+    [
+     "get",
+     "clase"
+    ],
+    [
+     "principal"
+    ],
+    true,
+    [
+     "secundaria",
+     "terciaria"
+    ],
+    true,
+    [
+     "calle",
+     "servicio"
+    ],
+    true,
+    false
+   ],
+   "paint": {
+    "line-color": [
+     "match",
+     [
+      "get",
+      "clase"
+     ],
+     "principal",
+     "#f08a4b",
+     "secundaria",
+     "#f7c75a",
+     "terciaria",
+     "#fbe48a",
+     "#ffffff"
+    ],
+    "line-width": [
+     "interpolate",
+     [
+      "linear"
+     ],
+     [
+      "zoom"
+     ],
+     8,
+     [
+      "+",
+      [
+       "*",
+       [
+        "match",
+        [
+         "get",
+         "clase"
+        ],
+        "principal",
+        2.6,
+        "secundaria",
+        2.1,
+        "terciaria",
+        1.8,
+        "calle",
+        1.4,
+        0.9
+       ],
+       0.6
+      ],
+      0.0
+     ],
+     12,
+     [
+      "+",
+      [
+       "*",
+       [
+        "match",
+        [
+         "get",
+         "clase"
+        ],
+        "principal",
+        2.6,
+        "secundaria",
+        2.1,
+        "terciaria",
+        1.8,
+        "calle",
+        1.4,
+        0.9
+       ],
+       1.1
+      ],
+      0
+     ],
+     14,
+     [
+      "+",
+      [
+       "*",
+       [
+        "match",
+        [
+         "get",
+         "clase"
+        ],
+        "principal",
+        2.6,
+        "secundaria",
+        2.1,
+        "terciaria",
+        1.8,
+        "calle",
+        1.4,
+        0.9
+       ],
+       2.2
+      ],
+      0
+     ]
+    ]
+   },
+   "layout": {
+    "line-cap": "round",
+    "line-join": "round"
+   }
+  },
+  {
+   "id": "pista",
+   "type": "line",
+   "source": "v",
+   "source-layer": "via",
+   "filter": [
+    "==",
+    [
+     "get",
+     "clase"
+    ],
+    "pista"
+   ],
+   "paint": {
+    "line-color": "#7a5230",
+    "line-width": [
+     "interpolate",
+     [
+      "linear"
+     ],
+     [
+      "zoom"
+     ],
+     10,
+     0.8,
+     12,
+     1.2,
+     14,
+     2
+    ],
+    "line-dasharray": [
+     5,
+     2
+    ]
+   },
+   "minzoom": 10
+  },
+  {
+   "id": "senda_halo",
+   "type": "line",
+   "source": "v",
+   "source-layer": "via",
+   "filter": [
+    "==",
+    [
+     "get",
+     "clase"
+    ],
+    "senda"
+   ],
+   "paint": {
+    "line-color": "#ffffff",
+    "line-width": [
+     "interpolate",
+     [
+      "linear"
+     ],
+     [
+      "zoom"
+     ],
+     10,
+     2,
+     14,
+     4.2
+    ],
+    "line-opacity": 0.75
+   },
+   "layout": {
+    "line-cap": "round",
+    "line-join": "round"
+   },
+   "minzoom": 11
+  },
+  {
+   "id": "senda",
+   "type": "line",
+   "source": "v",
+   "source-layer": "via",
+   "filter": [
+    "all",
+    [
+     "==",
+     [
+      "get",
+      "clase"
+     ],
+     "senda"
+    ],
+    [
+     "!",
+     [
+      "has",
+      "ruta"
+     ]
+    ]
+   ],
+   "paint": {
+    "line-color": "#8c1f14",
+    "line-width": [
+     "interpolate",
+     [
+      "linear"
+     ],
+     [
+      "zoom"
+     ],
+     10,
+     0.9,
+     12,
+     1.3,
+     14,
+     2
+    ],
+    "line-dasharray": [
+     3,
+     1.6
+    ]
+   },
+   "minzoom": 10
+  },
+  {
+   "id": "senda_ruta",
+   "type": "line",
+   "source": "v",
+   "source-layer": "via",
+   "filter": [
+    "all",
+    [
+     "==",
+     [
+      "get",
+      "clase"
+     ],
+     "senda"
+    ],
+    [
+     "has",
+     "ruta"
+    ]
+   ],
+   "paint": {
+    "line-color": "#c4161c",
+    "line-width": [
+     "interpolate",
+     [
+      "linear"
+     ],
+     [
+      "zoom"
+     ],
+     10,
+     1.3,
+     12,
+     1.9,
+     14,
+     2.8
+    ],
+    "line-dasharray": [
+     4,
+     1.2
+    ]
+   },
+   "minzoom": 10
+  },
+  {
+   "id": "frontera",
+   "type": "line",
+   "source": "v",
+   "source-layer": "frontera",
+   "paint": {
+    "line-color": "#8b3fa0",
+    "line-width": [
+     "interpolate",
+     [
+      "linear"
+     ],
+     [
+      "zoom"
+     ],
+     7,
+     1.2,
+     14,
+     3
+    ],
+    "line-dasharray": [
+     5,
+     2,
+     1,
+     2
+    ],
+    "line-opacity": 0.85
+   }
+  },
+  {
+   "id": "curva_cifra",
+   "type": "symbol",
+   "source": "v",
+   "source-layer": "curva",
+   "filter": [
+    "==",
+    [
+     "get",
+     "m"
+    ],
+    1
+   ],
+   "paint": {
+    "text-color": "#7a4c22",
+    "text-halo-color": "rgba(255,255,255,0.92)",
+    "text-halo-width": 1.4
+   },
+   "layout": {
+    "symbol-placement": "line",
+    "text-field": [
+     "to-string",
+     [
+      "get",
+      "ele"
+     ]
+    ],
+    "text-font": [
+     "NotoSans-Regular"
+    ],
+    "text-size": 11,
+    "symbol-spacing": 260,
+    "text-max-angle": 30,
+    "text-padding": 4
+   },
+   "minzoom": 12
+  },
+  {
+   "id": "curva_cifra500",
+   "type": "symbol",
+   "source": "v",
+   "source-layer": "curva",
+   "filter": [
+    "==",
+    [
+     "get",
+     "m"
+    ],
+    2
+   ],
+   "paint": {
+    "text-color": "#7a4c22",
+    "text-halo-color": "rgba(255,255,255,0.92)",
+    "text-halo-width": 1.4
+   },
+   "layout": {
+    "symbol-placement": "line",
+    "text-field": [
+     "to-string",
+     [
+      "get",
+      "ele"
+     ]
+    ],
+    "text-font": [
+     "NotoSans-SemiBold"
+    ],
+    "text-size": 11.5,
+    "symbol-spacing": 300,
+    "text-max-angle": 30
+   },
+   "minzoom": 11
+  },
+  {
+   "id": "arroyo_nombre",
+   "type": "symbol",
+   "source": "v",
+   "source-layer": "rio",
+   "filter": [
+    "all",
+    [
+     "==",
+     [
+      "get",
+      "clase"
+     ],
+     "arroyo"
+    ],
+    [
+     "has",
+     "name"
+    ]
+   ],
+   "paint": {
+    "text-color": "#1f5f94",
+    "text-halo-color": "rgba(255,255,255,0.92)",
+    "text-halo-width": 1.6
+   },
+   "layout": {
+    "symbol-placement": "line",
+    "text-field": [
+     "get",
+     "name"
+    ],
+    "text-font": [
+     "NotoSans-Italic"
+    ],
+    "text-size": 11,
+    "symbol-spacing": 320,
+    "text-max-angle": 35
+   },
+   "minzoom": 13
+  },
+  {
+   "id": "rio_nombre",
+   "type": "symbol",
+   "source": "v",
+   "source-layer": "rio",
+   "filter": [
+    "all",
+    [
+     "==",
+     [
+      "get",
+      "clase"
+     ],
+     "rio"
+    ],
+    [
+     "has",
+     "name"
+    ]
+   ],
+   "paint": {
+    "text-color": "#1f5f94",
+    "text-halo-color": "rgba(255,255,255,0.92)",
+    "text-halo-width": 1.6
+   },
+   "layout": {
+    "symbol-placement": "line",
+    "text-field": [
+     "get",
+     "name"
+    ],
+    "text-font": [
+     "NotoSans-Italic"
+    ],
+    "text-size": 12,
+    "symbol-spacing": 320,
+    "text-max-angle": 35
+   },
+   "minzoom": 11
+  },
+  {
+   "id": "carretera_ref",
+   "type": "symbol",
+   "source": "v",
+   "source-layer": "via",
+   "filter": [
+    "all",
+    [
+     "match",
+     [
+      "get",
+      "clase"
+     ],
+     [
+      "principal"
+     ],
+     true,
+     [
+      "secundaria",
+      "terciaria"
+     ],
+     true,
+     [
+      "calle",
+      "servicio"
+     ],
+     true,
+     false
+    ],
+    [
+     "has",
+     "ref"
+    ]
+   ],
+   "paint": {
+    "text-color": "#3d2f20",
+    "text-halo-color": "rgba(255,255,255,0.92)",
+    "text-halo-width": 1.6
+   },
+   "layout": {
+    "symbol-placement": "line",
+    "text-field": [
+     "get",
+     "ref"
+    ],
+    "text-font": [
+     "NotoSans-SemiBold"
+    ],
+    "text-size": 11,
+    "symbol-spacing": 320,
+    "text-max-angle": 35
+   },
+   "minzoom": 11
+  },
+  {
+   "id": "senda_nombre",
+   "type": "symbol",
+   "source": "v",
+   "source-layer": "via",
+   "filter": [
+    "all",
+    [
+     "==",
+     [
+      "get",
+      "clase"
+     ],
+     "senda"
+    ],
+    [
+     "has",
+     "name"
+    ],
+    [
+     "!",
+     [
+      "has",
+      "ruta"
+     ]
+    ]
+   ],
+   "paint": {
+    "text-color": "#7a1a10",
+    "text-halo-color": "rgba(255,255,255,0.92)",
+    "text-halo-width": 1.6
+   },
+   "layout": {
+    "symbol-placement": "line",
+    "text-field": [
+     "get",
+     "name"
+    ],
+    "text-font": [
+     "NotoSans-Regular"
+    ],
+    "text-size": 11,
+    "symbol-spacing": 320,
+    "text-max-angle": 35
+   },
+   "minzoom": 13
+  },
+  {
+   "id": "senda_ruta_nombre",
+   "type": "symbol",
+   "source": "v",
+   "source-layer": "via",
+   "filter": [
+    "all",
+    [
+     "==",
+     [
+      "get",
+      "clase"
+     ],
+     "senda"
+    ],
+    [
+     "has",
+     "ruta"
+    ]
+   ],
+   "paint": {
+    "text-color": "#a50f15",
+    "text-halo-color": "rgba(255,255,255,0.92)",
+    "text-halo-width": 1.6
+   },
+   "layout": {
+    "symbol-placement": "line",
+    "text-field": [
+     "get",
+     "ruta"
+    ],
+    "text-font": [
+     "NotoSans-SemiBold"
+    ],
+    "text-size": 11.5,
+    "symbol-spacing": 240,
+    "text-max-angle": 35
+   },
+   "minzoom": 11
+  },
+  {
+   "id": "bosque_nombre",
+   "type": "symbol",
+   "source": "v",
+   "source-layer": "agua",
+   "filter": [
+    "has",
+    "name"
+   ],
+   "paint": {
+    "text-color": "#164e7a",
+    "text-halo-color": "rgba(255,255,255,0.92)",
+    "text-halo-width": 1.6
+   },
+   "layout": {
+    "text-field": [
+     "get",
+     "name"
+    ],
+    "text-font": [
+     "NotoSans-Italic"
+    ],
+    "text-size": 12,
+    "text-max-width": 7
+   },
+   "minzoom": 11
+  },
+  {
+   "id": "glaciar_nombre",
+   "type": "symbol",
+   "source": "v",
+   "source-layer": "suelo",
+   "filter": [
+    "all",
+    [
+     "==",
+     [
+      "get",
+      "clase"
+     ],
+     "glaciar"
+    ],
+    [
+     "has",
+     "name"
+    ]
+   ],
+   "paint": {
+    "text-color": "#1d6390",
+    "text-halo-color": "rgba(255,255,255,0.92)",
+    "text-halo-width": 1.6
+   },
+   "layout": {
+    "text-field": [
+     "get",
+     "name"
+    ],
+    "text-font": [
+     "NotoSans-Italic"
+    ],
+    "text-size": 11.5,
+    "text-max-width": 7
+   },
+   "minzoom": 12
+  },
+  {
+   "id": "collado",
+   "type": "symbol",
+   "source": "v",
+   "source-layer": "collado",
+   "filter": [
+    "has",
+    "name"
+   ],
+   "paint": {
+    "text-color": "#4a3a2a",
+    "text-halo-color": "rgba(255,255,255,0.92)",
+    "text-halo-width": 1.6
+   },
+   "layout": {
+    "text-anchor": "top",
+    "text-offset": [
+     0,
+     0.65
+    ],
+    "text-max-width": 8,
+    "text-line-height": 1.1,
+    "icon-allow-overlap": false,
+    "text-optional": true,
+    "icon-image": "collado",
+    "text-field": [
+     "case",
+     [
+      "has",
+      "ele"
+     ],
+     [
+      "concat",
+      [
+       "coalesce",
+       [
+        "get",
+        "name"
+       ],
+       ""
+      ],
+      "\n",
+      [
+       "to-string",
+       [
+        "get",
+        "ele"
+       ]
+      ],
+      " m"
+     ],
+     [
+      "coalesce",
+      [
+       "get",
+       "name"
+      ],
+      ""
+     ]
+    ],
+    "text-font": [
+     "NotoSans-Regular"
+    ],
+    "text-size": 11
+   },
+   "minzoom": 11
+  },
+  {
+   "id": "cumbre",
+   "type": "symbol",
+   "source": "v",
+   "source-layer": "cumbre",
+   "paint": {
+    "text-color": "#2b2118",
+    "text-halo-color": "rgba(255,255,255,0.92)",
+    "text-halo-width": 1.8
+   },
+   "layout": {
+    "text-anchor": "top",
+    "text-offset": [
+     0,
+     0.65
+    ],
+    "text-max-width": 8,
+    "text-line-height": 1.1,
+    "icon-allow-overlap": false,
+    "text-optional": true,
+    "icon-image": "cumbre",
+    "text-field": [
+     "case",
+     [
+      "has",
+      "ele"
+     ],
+     [
+      "concat",
+      [
+       "let",
+       "n",
+       [
+        "coalesce",
+        [
+         "get",
+         "name"
+        ],
+        ""
+       ],
+       [
+        "case",
+        [
+         "in",
+         " / ",
+         [
+          "var",
+          "n"
+         ]
+        ],
+        [
+         "slice",
+         [
+          "var",
+          "n"
+         ],
+         0,
+         [
+          "index-of",
+          " / ",
+          [
+           "var",
+           "n"
+          ]
+         ]
+        ],
+        [
+         "var",
+         "n"
+        ]
+       ]
+      ],
+      "\n",
+      [
+       "to-string",
+       [
+        "get",
+        "ele"
+       ]
+      ],
+      " m"
+     ],
+     [
+      "let",
+      "n",
+      [
+       "coalesce",
+       [
+        "get",
+        "name"
+       ],
+       ""
+      ],
+      [
+       "case",
+       [
+        "in",
+        " / ",
+        [
+         "var",
+         "n"
+        ]
+       ],
+       [
+        "slice",
+        [
+         "var",
+         "n"
+        ],
+        0,
+        [
+         "index-of",
+         " / ",
+         [
+          "var",
+          "n"
+         ]
+        ]
+       ],
+       [
+        "var",
+        "n"
+       ]
+      ]
+     ]
+    ],
+    "text-font": [
+     "NotoSans-Regular"
+    ],
+    "text-size": 12,
+    "symbol-sort-key": [
+     "-",
+     0,
+     [
+      "+",
+      [
+       "coalesce",
+       [
+        "get",
+        "ele"
+       ],
+       0
+      ],
+      [
+       "case",
+       [
+        "has",
+        "wd"
+       ],
+       600,
+       0
+      ]
+     ]
+    ]
+   },
+   "minzoom": 11
+  },
+  {
+   "id": "refugio",
+   "type": "symbol",
+   "source": "v",
+   "source-layer": "refugio",
+   "paint": {
+    "text-color": "#8a1c10",
+    "text-halo-color": "rgba(255,255,255,0.92)",
+    "text-halo-width": 1.8
+   },
+   "layout": {
+    "text-anchor": "top",
+    "text-offset": [
+     0,
+     0.65
+    ],
+    "text-max-width": 8,
+    "text-line-height": 1.1,
+    "icon-allow-overlap": false,
+    "text-optional": true,
+    "icon-image": [
+     "get",
+     "clase"
+    ],
+    "text-field": [
+     "step",
+     [
+      "zoom"
+     ],
+     "",
+     11,
+     [
+      "case",
+      [
+       "has",
+       "ele"
+      ],
+      [
+       "concat",
+       [
+        "coalesce",
+        [
+         "get",
+         "name"
+        ],
+        ""
+       ],
+       "\n",
+       [
+        "to-string",
+        [
+         "get",
+         "ele"
+        ]
+       ],
+       " m"
+      ],
+      [
+       "coalesce",
+       [
+        "get",
+        "name"
+       ],
+       ""
+      ]
+     ]
+    ],
+    "text-font": [
+     "NotoSans-SemiBold"
+    ],
+    "text-size": 12
+   },
+   "minzoom": 11
+  },
+  {
+   "id": "refugio_edificio",
+   "type": "symbol",
+   "source": "v",
+   "source-layer": "refugio_edificio",
+   "paint": {
+    "text-color": "#8a1c10",
+    "text-halo-color": "rgba(255,255,255,0.92)",
+    "text-halo-width": 1.8
+   },
+   "layout": {
+    "text-anchor": "top",
+    "text-offset": [
+     0,
+     0.65
+    ],
+    "text-max-width": 8,
+    "text-line-height": 1.1,
+    "icon-allow-overlap": false,
+    "text-optional": true,
+    "icon-image": [
+     "get",
+     "clase"
+    ],
+    "text-field": [
+     "step",
+     [
+      "zoom"
+     ],
+     "",
+     11,
+     [
+      "case",
+      [
+       "has",
+       "ele"
+      ],
+      [
+       "concat",
+       [
+        "coalesce",
+        [
+         "get",
+         "name"
+        ],
+        ""
+       ],
+       "\n",
+       [
+        "to-string",
+        [
+         "get",
+         "ele"
+        ]
+       ],
+       " m"
+      ],
+      [
+       "coalesce",
+       [
+        "get",
+        "name"
+       ],
+       ""
+      ]
+     ]
+    ],
+    "text-font": [
+     "NotoSans-SemiBold"
+    ],
+    "text-size": 12
+   },
+   "minzoom": 11
+  },
+  {
+   "id": "cumbre_lejos",
+   "type": "symbol",
+   "source": "v",
+   "source-layer": "cumbre",
+   "paint": {
+    "text-color": "#2b2118",
+    "text-halo-color": "rgba(255,255,255,0.92)",
+    "text-halo-width": 1.8
+   },
+   "layout": {
+    "text-max-width": 8,
+    "text-line-height": 1.1,
+    "icon-allow-overlap": false,
+    "text-optional": false,
+    "icon-image": "cumbre",
+    "text-field": [
+     "case",
+     [
+      "has",
+      "ele"
+     ],
+     [
+      "concat",
+      [
+       "let",
+       "n",
+       [
+        "coalesce",
+        [
+         "get",
+         "name"
+        ],
+        ""
+       ],
+       [
+        "case",
+        [
+         "in",
+         " / ",
+         [
+          "var",
+          "n"
+         ]
+        ],
+        [
+         "slice",
+         [
+          "var",
+          "n"
+         ],
+         0,
+         [
+          "index-of",
+          " / ",
+          [
+           "var",
+           "n"
+          ]
+         ]
+        ],
+        [
+         "var",
+         "n"
+        ]
+       ]
+      ],
+      "\n",
+      [
+       "to-string",
+       [
+        "get",
+        "ele"
+       ]
+      ],
+      " m"
+     ],
+     [
+      "let",
+      "n",
+      [
+       "coalesce",
+       [
+        "get",
+        "name"
+       ],
+       ""
+      ],
+      [
+       "case",
+       [
+        "in",
+        " / ",
+        [
+         "var",
+         "n"
+        ]
+       ],
+       [
+        "slice",
+        [
+         "var",
+         "n"
+        ],
+        0,
+        [
+         "index-of",
+         " / ",
+         [
+          "var",
+          "n"
+         ]
+        ]
+       ],
+       [
+        "var",
+        "n"
+       ]
+      ]
+     ]
+    ],
+    "text-font": [
+     "NotoSans-Regular"
+    ],
+    "text-size": 11.5,
+    "symbol-sort-key": [
+     "-",
+     0,
+     [
+      "+",
+      [
+       "coalesce",
+       [
+        "get",
+        "ele"
+       ],
+       0
+      ],
+      [
+       "case",
+       [
+        "has",
+        "wd"
+       ],
+       600,
+       0
+      ]
+     ]
+    ],
+    "text-variable-anchor": [
+     "top",
+     "bottom",
+     "right",
+     "left"
+    ],
+    "text-radial-offset": 0.65,
+    "text-justify": "auto",
+    "icon-padding": 6,
+    "text-padding": 6
+   },
+   "minzoom": 8,
+   "maxzoom": 11,
+   "filter": [
+    "all",
+    [
+     "has",
+     "name"
+    ],
+    [
+     "any",
+     [
+      ">=",
+      [
+       "coalesce",
+       [
+        "get",
+        "ele"
+       ],
+       0
+      ],
+      2500
+     ],
+     [
+      "has",
+      "wd"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "refugio_lejos",
+   "type": "symbol",
+   "source": "v",
+   "source-layer": "refugio",
+   "paint": {},
+   "layout": {
+    "icon-image": "refugio",
+    "icon-size": 0.7,
+    "icon-allow-overlap": false,
+    "icon-padding": 2
+   },
+   "minzoom": 9,
+   "maxzoom": 11,
+   "filter": [
+    "==",
+    [
+     "get",
+     "g"
+    ],
+    1
+   ]
+  },
+  {
+   "id": "refugio_edificio_lejos",
+   "type": "symbol",
+   "source": "v",
+   "source-layer": "refugio_edificio",
+   "paint": {},
+   "layout": {
+    "icon-image": "refugio",
+    "icon-size": 0.7,
+    "icon-allow-overlap": false,
+    "icon-padding": 2
+   },
+   "minzoom": 9,
+   "maxzoom": 11,
+   "filter": [
+    "==",
+    [
+     "get",
+     "g"
+    ],
+    1
+   ]
+  },
+  {
+   "id": "aldea",
+   "type": "symbol",
+   "source": "v",
+   "source-layer": "pueblo",
+   "filter": [
+    "==",
+    [
+     "get",
+     "clase"
+    ],
+    "aldea"
+   ],
+   "paint": {
+    "text-color": "#222222",
+    "text-halo-color": "rgba(255,255,255,0.92)",
+    "text-halo-width": 1.8
+   },
+   "layout": {
+    "text-field": [
+     "get",
+     "name"
+    ],
+    "text-font": [
+     "NotoSans-Regular"
+    ],
+    "text-size": 12
+   },
+   "minzoom": 12
+  },
+  {
+   "id": "pueblo",
+   "type": "symbol",
+   "source": "v",
+   "source-layer": "pueblo",
+   "filter": [
+    "==",
+    [
+     "get",
+     "clase"
+    ],
+    "pueblo"
+   ],
+   "paint": {
+    "text-color": "#111111",
+    "text-halo-color": "rgba(255,255,255,0.92)",
+    "text-halo-width": 2
+   },
+   "layout": {
+    "text-field": [
+     "get",
+     "name"
+    ],
+    "text-font": [
+     "NotoSans-SemiBold"
+    ],
+    "text-size": [
+     "interpolate",
+     [
+      "linear"
+     ],
+     [
+      "zoom"
+     ],
+     9,
+     11.5,
+     14,
+     15
+    ]
+   },
+   "minzoom": 9
+  },
+  {
+   "id": "ciudad",
+   "type": "symbol",
+   "source": "v",
+   "source-layer": "pueblo",
+   "filter": [
+    "==",
+    [
+     "get",
+     "clase"
+    ],
+    "ciudad"
+   ],
+   "paint": {
+    "text-color": "#000000",
+    "text-halo-color": "rgba(255,255,255,0.92)",
+    "text-halo-width": 2
+   },
+   "layout": {
+    "text-field": [
+     "get",
+     "name"
+    ],
+    "text-font": [
+     "NotoSans-SemiBold"
+    ],
+    "text-size": [
+     "interpolate",
+     [
+      "linear"
+     ],
+     [
+      "zoom"
+     ],
+     7,
+     12,
+     14,
+     18
+    ]
+   },
+   "minzoom": 6
+  }
+ ]
+}

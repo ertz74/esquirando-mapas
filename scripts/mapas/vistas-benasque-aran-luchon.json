@@ -1,0 +1,10 @@
+[
+  {"nombre": "1-lejano-toda-la-zona-n11", "lon": 0.66, "lat": 42.69, "nivel": 11},
+  {"nombre": "2-valle-benasque-n13", "lon": 0.53, "lat": 42.625, "nivel": 13},
+  {"nombre": "3-frontera-puerto-de-benasque-n13", "lon": 0.645, "lat": 42.695, "nivel": 13},
+  {"nombre": "4-cumbre-aneto-n15", "lon": 0.657, "lat": 42.6325, "nivel": 15},
+  {"nombre": "5-estacion-cerler-n15", "lon": 0.553, "lat": 42.573, "nivel": 15},
+  {"nombre": "6-refugio-renclusa-n15-doble", "lon": 0.6482, "lat": 42.6722, "nivel": 16},
+  {"nombre": "7-baqueira-n14", "lon": 0.955, "lat": 42.7, "nivel": 14},
+  {"nombre": "8-aiguestortes-n12", "lon": 0.95, "lat": 42.57, "nivel": 12}
+]
