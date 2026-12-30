@@ -8,7 +8,7 @@ H="$W/herramientas"
 mkdir -p "$H/maplibre" "$H/planetiler" "$H/letra" "$W/datos" "$W/out" "$W/tmp"
 MINIMO_GB=25
 libre_mb() { df -BM --output=avail "$W" | tail -1 | tr -dc 0-9; }
-[ "$(libre_mb)" -ge $((MINIMO_GB * 1024 + 300)) ] || { echo "Poco sitio libre: no se baja nada."; exit 1; }
+[ "$(libre_mb)" -ge "${MINIMO_MB:-$((MINIMO_GB * 1024 + 300))}" ] || { echo "Poco sitio libre: no se baja nada."; exit 1; }
 bajar() { curl -fsSL --proto '=https' --proto-redir '=https' --retry 3 -o "$2.part" "$1"; mv "$2.part" "$2"; }
 
 if [ ! -x "$W/venv/bin/python" ]; then python3 -m venv "$W/venv"; fi

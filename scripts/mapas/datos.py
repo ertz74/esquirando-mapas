@@ -19,7 +19,7 @@ import time
 
 import osmium
 
-from comun import W, zona
+from comun import GUIONES, W, zona
 
 MINIMO_GB = 25
 
@@ -185,6 +185,22 @@ def recortar(origen, encargos):
         s.close()
 
 
+def recortar_rapido(jar, origen, encargos):
+    """Lo mismo que recortar(), con Cortar.java: una lectura para todas las zonas."""
+    textos = [d.with_name(d.name.removesuffix(".osm.pbf") + ".opl.gz") for d, _ in encargos]
+    orden = []
+    for t, (_, r) in zip(textos, encargos):
+        orden += [str(t), *(str(v) for v in r)]
+    subprocess.run(["java", "-Xmx2g", "-cp", str(jar), str(GUIONES / "Cortar.java"), str(origen), *orden], check=True)
+    for t, (destino, _) in zip(textos, encargos):
+        mezcla = osmium.MergeInputReader()
+        mezcla.add_file(str(t))
+        destino.unlink(missing_ok=True)
+        with osmium.SimpleWriter(str(destino)) as sal:
+            mezcla.apply(sal, simplify=True)
+        t.unlink()
+
+
 def comprobar_rectangulo(z):
     """Si el rectángulo ha cambiado, los recortes guardados ya no valen."""
     marca = z["datos"] / "rectangulo.txt"
@@ -218,7 +234,11 @@ def recortar_partes(origen, idents):
     zonas = [zona(i) for i in idents]
     temporales = [z["datos"] / f"{corto}.tmp.osm.pbf" for z in zonas]
     t = time.time()
-    recortar(origen, [(tmp, z["con_margen"]) for tmp, z in zip(temporales, zonas)])
+    jar = W / "herramientas" / "planetiler" / "planetiler.jar"
+    if jar.exists():
+        recortar_rapido(jar, origen, [(tmp, z["con_margen"]) for tmp, z in zip(temporales, zonas)])
+    else:
+        recortar(origen, [(tmp, z["con_margen"]) for tmp, z in zip(temporales, zonas)])
     for z, tmp in zip(zonas, temporales):
         tmp.rename(z["datos"] / f"{corto}.osm.pbf")
     tam = " · ".join(f"{z['id']} {(z['datos'] / f'{corto}.osm.pbf').stat().st_size / 2 ** 20:.1f} MB"
@@ -289,5 +309,6 @@ if __name__ == "__main__":
         sys.exit()
     zz = zona(sys.argv[1])
     altitud(zz)
-    pistas()
+    if not os.environ.get("SIN_PISTAS"):  # la capa de pistas es del mundo entero: no hace falta por zona
+        pistas()
     osm(zz)

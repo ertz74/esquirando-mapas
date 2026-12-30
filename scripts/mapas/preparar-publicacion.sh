@@ -4,7 +4,7 @@ set -euo pipefail
 RAIZ="$(cd "$(dirname "$0")/../.." && pwd)"
 D="$RAIZ/work/publicar/esquirando-mapas"
 mkdir -p "$D/scripts/mapas" "$D/capa"
-cp "$RAIZ"/scripts/mapas/{*.py,*.sh,*.json,*.yml,*.mjs} "$D/scripts/mapas/"
+cp "$RAIZ"/scripts/mapas/{*.py,*.sh,*.json,*.yml,*.mjs,*.java} "$D/scripts/mapas/"
 cp "$RAIZ/scripts/preparar-capa.py" "$RAIZ/scripts/FORMATO-CAPA.md" "$D/scripts/"
 cp "$RAIZ"/app/assets/capa/{nieve.bin,refugios.json.gz} "$D/capa/"
 cp "$RAIZ/scripts/mapas/LEEME-repositorio.md" "$D/README.md"

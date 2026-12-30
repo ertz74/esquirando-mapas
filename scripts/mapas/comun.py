@@ -10,7 +10,7 @@ W = RAIZ / "work" / "mapas"
 
 def zona(ident):
     d = json.loads((GUIONES / "zonas-def.json").read_text(encoding="utf-8"))
-    for z in d["zonas"]:
+    for z in d["zonas"] + d.get("propuestas_alpes", []):
         if z["id"] == ident:
             z = {**d["comun"], **z}
             a, b, c, e = z["rectangulo"]

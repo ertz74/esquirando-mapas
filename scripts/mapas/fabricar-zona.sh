@@ -26,8 +26,8 @@ trap 'kill "$VIGIA" 2>/dev/null || true' EXIT
 paso() {
   local nombre="$1" t0; shift
   echo "== $nombre"
-  [ "$(df -BM --output=avail "$W" | tail -1 | tr -dc 0-9)" -ge $((25 * 1024 + 500)) ] ||
-    { echo "Quedan menos de 25,5 GB libres: se para aquí (al repetir, continúa)."; exit 1; }
+  [ "$(df -BM --output=avail "$W" | tail -1 | tr -dc 0-9)" -ge "${MINIMO_MB:-25700}" ] ||
+    { echo "Quedan menos sitio libre del mínimo: se para aquí (al repetir, continúa)."; exit 1; }
   t0=$(date +%s)
   "$@"
   echo "$nombre $(($(date +%s) - t0)) s" | tee -a "$SALIDA/tiempos.txt"
