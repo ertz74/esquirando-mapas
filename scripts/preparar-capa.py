@@ -7,6 +7,7 @@ Usar el Python de work/mapas/venv (necesita numpy, osmium y pillow). No baja nad
   preparar-capa.py refugios     crea app/assets/capa/refugios.json.gz con lo que haya de OpenStreetMap
   preparar-capa.py comprobar    vuelve a leer nieve.bin, lo compara con el original y dibuja Cerler
   preparar-capa.py todo         las tres cosas
+  preparar-capa.py limpiar-refugios [archivos]   quita correos y teléfonos sueltos de refugios ya hechos
 
 El formato está explicado en scripts/FORMATO-CAPA.md.
 """
@@ -16,11 +17,15 @@ import gzip
 import json
 import math
 import pathlib
+import re
 import struct
 import sys
 import zlib
 
-import numpy as np
+try:
+    import numpy as np
+except ImportError:  # «limpiar-refugios» no lo necesita
+    np = None
 
 RAIZ = pathlib.Path(__file__).resolve().parents[1]
 DATOS = RAIZ / "work" / "mapas" / "datos"
@@ -547,6 +552,51 @@ def dibujar(capa, nombre, rect):
 
 # ------------------------------------------------------------------ refugios
 
+# Un correo o un teléfono escrito donde no toca es casi siempre el de una persona: no se guarda.
+# El teléfono del refugio solo va en «telefono».
+CORREO = re.compile(r"\S*@\S*|\b[\w.+-]+\s*\(at\)\s*[\w-]+\.\w+", re.IGNORECASE)
+# Con prefijo «+», precedido de «tel», en grupos como se escriben, o nueve cifras seguidas o más. Los
+# códigos de cabaña con guiones («009-01-30-10») no son teléfonos.
+TELEFONO_SUELTO = re.compile(
+    r"\+\d[\d ./()-]{6,}\d|\b0\d(?:[ .]\d{2}){4}\b"
+    r"|(?:\btel\b|\btlf\b|\bphone\b|telefono|teléfono|téléphone|\bmob\b)\.?\s*:?\s*[+(]?\d[\d ./()-]{6,}\d"
+    r"|\b0\d{2,3}[ /]\d{3}[ .]?\d{3,4}\b|\b\d{3}[ .]\d{3}[ .]\d{3,4}\b|\b\d{9,}\b", re.IGNORECASE)
+
+
+def limpiar_refugio(r):
+    """La ficha sin correos en ningún campo ni teléfonos fuera de «telefono»."""
+    r = dict(r)
+    if "@" in r.get("web", ""):
+        del r["web"]
+    if "@" in r.get("telefono", ""):
+        del r["telefono"]
+    if "nombre" in r:
+        nombre = TELEFONO_SUELTO.sub("", CORREO.sub("", r["nombre"]))
+        if nombre != r["nombre"]:
+            nombre = " ".join(nombre.split()).strip(" -,;:/()|")
+            if nombre:
+                r["nombre"] = nombre
+            else:
+                del r["nombre"]
+    return r
+
+
+def escribir_refugios(ruta, salida):
+    crudo = json.dumps(salida, ensure_ascii=False, separators=(",", ":")).encode("utf-8")
+    ruta.write_bytes(gzip.compress(crudo, 9, mtime=0))
+
+
+def limpiar_refugios(*rutas):
+    """Pasa el filtro por archivos ya hechos, sin cambiar nada más (no hace falta OpenStreetMap)."""
+    for ruta in rutas or [SALIDA / "refugios.json.gz"]:
+        ruta = pathlib.Path(ruta)
+        datos = json.loads(gzip.decompress(ruta.read_bytes()))
+        antes = datos["refugios"]
+        datos["refugios"] = [limpiar_refugio(r) for r in antes]
+        escribir_refugios(ruta, datos)
+        print(f"{ruta}: {sum(a != b for a, b in zip(antes, datos['refugios']))} fichas limpiadas de {len(antes)}")
+
+
 def refugios():
     """Solo de archivos de OpenStreetMap que ya estén en el ordenador: la consulta del mundo
     (work/mapas/datos/refugios/mundo.osm) si existe y, si no, los recortes de las zonas."""
@@ -609,13 +659,12 @@ def refugios():
                  "alt": alt, "plazas": int(plazas) if plazas else None, "telefono": tel,
                  "web": web if web.startswith(("http://", "https://")) else "",
                  "fecha": fecha.strftime("%Y-%m") if fecha and fecha.year > 2000 else ""}
-            lista[clave] = {k: v for k, v in r.items() if v not in (None, "")}
+            lista[clave] = limpiar_refugio({k: v for k, v in r.items() if v not in (None, "")})
     orden = sorted(lista.values(), key=lambda r: (r.get("nombre", ""), r["id"]))
     salida = {"version": 1, "fecha": datetime.date.fromtimestamp(archivos[0].stat().st_mtime).isoformat(),
               "cobertura": ["mundo"] if mundo.exists() else [a.parent.name for a in archivos], "refugios": orden}
     SALIDA.mkdir(parents=True, exist_ok=True)
-    crudo = json.dumps(salida, ensure_ascii=False, separators=(",", ":")).encode("utf-8")
-    (SALIDA / "refugios.json.gz").write_bytes(gzip.compress(crudo, 9, mtime=0))
+    escribir_refugios(SALIDA / "refugios.json.gz", salida)
     print(f"Refugios: {len(orden)} ({dict(collections.Counter(r['tipo'] for r in orden))}), "
           f"con nombre {sum('nombre' in r for r in orden)}, con fecha {sum('fecha' in r for r in orden)}, "
           f"{(SALIDA / 'refugios.json.gz').stat().st_size} bytes")
@@ -629,7 +678,9 @@ def refugios():
         raise SystemExit("La capa pasa del límite")
 
 
-if __name__ == "__main__":
+if __name__ == "__main__" and sys.argv[1:2] == ["limpiar-refugios"]:
+    limpiar_refugios(*sys.argv[2:])
+elif __name__ == "__main__":
     que = sys.argv[1] if len(sys.argv) > 1 else ""
     ordenes = {"pistas": [pistas], "refugios": [refugios], "comprobar": [comprobar],
                "todo": [pistas, refugios, comprobar]}

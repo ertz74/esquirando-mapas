@@ -69,6 +69,9 @@ def recortar(idents):
             if not parte(i, r).exists():
                 faltan.setdefault(r, []).append(i)
     for region, suyas in sorted(faltan.items()):
+        espera = time.time()
+        while libre() < float(os.environ.get("MINIMO_INICIO", 26.2)) and time.time() - espera < 2400:  # sitio para el archivo grande sin bajar de 25
+            time.sleep(20)
         apunta(f"{region}: se baja y se recorta para {' '.join(suyas)} (libres {libre():.1f} GB)")
         guion("import datos; datos.bajar_region(sys.argv[1])", region)
         guion("import datos; datos.recortar_partes(datos.bajar_region(sys.argv[1]), sys.argv[2:])",
@@ -110,13 +113,21 @@ def captura(i):
     return destino, nombre
 
 
+def esperar_compilacion():
+    """Si otra tarea está compilando (Gradle), se espera: memoria y disco son de todos."""
+    while not subprocess.run(["pgrep", "-f", "GradleWrapperMain"], capture_output=True).returncode:
+        time.sleep(20)
+
+
 def fabricar(idents):
     hechas = publicadas()
     idents = [i for i in idents if i not in hechas and not mbtiles(i).exists()]
     if not idents:
         return
+    esperar_compilacion()
     recortar(idents)
     for k, i in enumerate(idents):
+        esperar_compilacion()
         espera = time.time()
         while libre() < float(os.environ.get("MINIMO_INICIO", 25.5)) and time.time() - espera < 2400:  # otra tarea puede estar ocupando disco un rato
             time.sleep(20)

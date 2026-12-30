@@ -38,6 +38,13 @@ def bajar(url, destino, extra=()):
     if libre_gb() - largo / 2 ** 30 < MINIMO_GB:
         raise SystemExit(f"No se baja {url}: quedarían menos de {MINIMO_GB} GB libres "
                          f"(hay {libre_gb():.1f} y pesa {largo / 2 ** 20:.0f} MB)")
+    cuenta = os.environ.get("CUENTA_DESCARGA")
+    if cuenta:  # lo bajado de verdad, con tope de 25 GB
+        antes = int(open(cuenta).read()) if os.path.exists(cuenta) else 0
+        if antes + largo > 25e9:
+            raise SystemExit(f"TOPE: con {url} se pasaría de 25 GB bajados (van {antes / 1e9:.1f})")
+        with open(cuenta, "w") as f:
+            f.write(str(antes + largo))
     print(f"  bajando {url} ({largo / 2 ** 20:.0f} MB)", flush=True)
     parcial = destino.with_name(destino.name + ".part")
     subprocess.run(["curl", "-fsSL", "--proto", "=https", "--proto-redir", "=https",

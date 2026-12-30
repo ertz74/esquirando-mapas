@@ -22,7 +22,10 @@ def mosaico(z):
     """Devuelve (lons, lats, alturas) del rectángulo con margen; lats de norte a sur."""
     cuadros = altitud(z)
     imagenes = {(la, lo): np.asarray(Image.open(r), dtype=np.float32) for la, lo, r in cuadros}
-    alto, ancho = next(iter(imagenes.values())).shape
+    alto, ancho = max(a.shape for a in imagenes.values())
+    # Al norte de 50°, 60° o 70° Copernicus trae menos puntos a lo ancho: se igualan.
+    imagenes = {k: a if a.shape == (alto, ancho) else
+                np.asarray(Image.fromarray(a, "F").resize((ancho, alto), Image.BILINEAR)) for k, a in imagenes.items()}
     o, s, e, n = z["con_margen"]
     # Píxeles contados desde el meridiano 0 y el ecuador (sur positivo hacia abajo).
     c0, c1 = math.floor(o * ancho), math.ceil(e * ancho) + 1

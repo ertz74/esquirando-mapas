@@ -102,3 +102,35 @@ Una sola consulta a <https://overpass-api.de/api/interpreter> (hecha el 29-dic-2
 (._; >;);
 out meta;
 ```
+
+## `estaciones.json.gz` — estaciones de esquí
+
+La crea `scripts/preparar-estaciones.py` (Python del sistema y paquete `iso-codes`; no baja nada) a partir de
+`work/mapas/datos/openskidata/ski_areas.geojson.gz`. Créditos: los mismos que `nieve.bin`. Límite: 2 MB.
+
+Entran solo las estaciones `operating`, con nombre, con pistas (alpinas o de fondo) o remontes y con
+OpenStreetMap entre sus fuentes. Las que solo están en Skimap.org no entran. OpenSkiData junta en muchas los
+datos de las dos fuentes sin decir de cuál sale cada campo: de esas **se guarda la web** desde el 30-dic-2026, por decisión del responsable de la app
+(se quita con `--sin-webs-mezcladas`). Los kilómetros, remontes y altitudes los calcula OpenSkiData con datos de OpenStreetMap.
+
+JSON comprimido con gzip:
+
+```
+{"version":1, "fecha":"AAAA-MM-DD",
+ "paises":{"ES":["España","Spain",…]},          // 8 nombres: es, en, fr, ca, pt, de, it, id
+ "estaciones":[ … ]}                             // ordenadas por nombre
+```
+
+| Clave | Contenido (las que no tienen dato no están) |
+|---|---|
+| `i` | identificador (12 primeras letras del de OpenSkiData) |
+| `n`, `o` | nombre; lista de otros nombres |
+| `p`, `r` | países (códigos de dos letras) y región del primero |
+| `g` | posición `[lat, lon]` |
+| `c` | rectángulo `[sur, oeste, norte, este]` |
+| `t` | bit 0 alpino, bit 1 fondo |
+| `v` | convención de colores: 0 Europa (no se escribe), 1 Norteamérica, 2 Japón |
+| `ka`, `kf` | kilómetros de pistas alpinas y de fondo, 8 cifras por dificultad (0 sin dato … 7 extrema) |
+| `m` | remontes: `{"tipo": cuántos}`, con los tipos de `nieve.bin` |
+| `a` | altitudes `[más baja, más alta]` en metros |
+| `w` | web oficial (`http` o `https`) |

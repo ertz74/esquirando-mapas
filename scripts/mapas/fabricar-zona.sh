@@ -10,7 +10,7 @@ AQUI="$(cd "$(dirname "$0")" && pwd)"
 RAIZ="$(cd "$AQUI/../.." && pwd)"
 W="$RAIZ/work/mapas"
 export PYTHONDONTWRITEBYTECODE=1
-renice -n 10 -p $$ >/dev/null   # deja sitio a lo demás que esté trabajando
+renice -n 10 -p $$ >/dev/null 2>&1 || true   # deja sitio a lo demás que esté trabajando
 [ -n "${DISPLAY:-}" ] || { echo "No hay sesión gráfica (DISPLAY vacío)."; exit 1; }
 
 "$AQUI/preparar.sh"

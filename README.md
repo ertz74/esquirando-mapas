@@ -1,6 +1,6 @@
 # Mapas de Esquirando
 
-Mapas de montaña por zonas (Pirineos y Alpes) para la app Esquirando, para usarlos sin conexión, y los datos de
+Mapas de montaña por zonas de todo el mundo para la app Esquirando, para usarlos sin conexión, y los datos de
 pistas, remontes y refugios con los que se hacen.
 
 **Esquirando es independiente** de OpenStreetMap, la OpenStreetMap Foundation, OpenSkiMap, Geofabrik, Natural
@@ -15,8 +15,9 @@ seguridad en la montaña.
 - **Releases `mapas-…`:** un archivo MBTiles por zona (teselas WebP de 384 px, niveles 7 a 15).
 - **Release más reciente:** `zonas.json`, la lista de zonas con su tamaño y su suma SHA-256, y `zonas.json.sig`,
   su firma Ed25519.
-- **`capa/`:** pistas y remontes (`nieve.bin`) y refugios (`refugios.json.gz`). El formato está en
-  `scripts/FORMATO-CAPA.md`.
+- **`capa/`:** pistas y remontes (`nieve.bin`), refugios (`refugios.json.gz`) y la lista de estaciones de esquí
+  (`estaciones.json.gz`, hecha con `scripts/preparar-estaciones.py` a partir de `ski_areas.geojson.gz` de
+  OpenSkiData). El formato está en `scripts/FORMATO-CAPA.md`.
 - **`scripts/`:** los guiones que fabrican todo lo anterior.
 
 ## Créditos (literales)
@@ -29,7 +30,7 @@ seguridad en la montaña.
   © Mapterhorn
 
 ## Licencias
-- **Datos de OpenStreetMap, y la capa de pistas, remontes y refugios derivada de ellos:** Open Database License
+- **Datos de OpenStreetMap, y la capa de pistas, remontes, refugios y estaciones derivada de ellos:** Open Database License
   (ODbL) 1.0 — <https://opendatacommons.org/licenses/odbl/1-0/> ·
   <https://www.openstreetmap.org/copyright>. Los archivos de `capa/` se ofrecen bajo esa misma licencia.
 - **Altitud (curvas de nivel, sombreado y mar):** Copernicus DEM GLO-30, licencia en
